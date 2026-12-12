@@ -93,7 +93,7 @@ func Execute(args ExecuteArgs) error {
 	})
 }
 
-// ValidateAmendmentTarget verifies the checkout before skipping an amendment branch.
+// ValidateAmendmentTarget verifies the checkout and worktree before skipping an amendment branch.
 func ValidateAmendmentTarget(state runstate.RunState, gitCommands git.Commands, backend subshelldomain.RunnerQuerier) (Option[gitdomain.LocalBranchName], error) {
 	expectedBranch, _ := state.PendingWalkAmendment()
 	branch, hasBranch := expectedBranch.Get()
@@ -109,6 +109,13 @@ func ValidateAmendmentTarget(state runstate.RunState, gitCommands git.Commands, 
 	}
 	if gitCommands.HasMergeInProgress(backend) {
 		return expectedBranch, errors.New(messages.WalkAmendMergeInProgress)
+	}
+	hasChanges, err := gitCommands.HasUncommittedChangesIgnoringSubmoduleWorktrees(backend)
+	if err != nil {
+		return expectedBranch, err
+	}
+	if hasChanges {
+		return expectedBranch, errors.New(messages.SkipWalkAmendRequiresCleanWorktree)
 	}
 	return expectedBranch, nil
 }

@@ -348,6 +348,7 @@ and will be removed in future versions of Git Town.`
 	SkipNoInitialBranchInfo               = "found no information about branch %s in the initial snapshot"
 	SkipNothingToDo                       = "nothing to skip"
 	SkipWalkAmendBranchNotCheckedOut      = "cannot skip branch %q because it is not checked out"
+	SkipWalkAmendRequiresCleanWorktree    = "cannot skip the amendment with uncommitted changes. Save your changes and leave the worktree clean before retrying"
 	SkipWalkBeforeFirstBranch             = "cannot skip before the walk reaches its first branch"
 	SquashCannotReadFile                  = "cannot read squash message file %s: %w"
 	SquashCommitAuthorProblem             = "error getting squash commit author: %w"
@@ -384,6 +385,7 @@ and will be removed in future versions of Git Town.`
 	UndoMessage                             = `You can run "git town undo" to go back to where you started.`
 	UndoNothingToDo                         = "nothing to undo"
 	UndoWalkAmendBranchNotCheckedOut        = "cannot undo the amendment on branch %q because it is not checked out"
+	UndoWalkAmendRequiresCleanWorktree      = "cannot undo the amendment walk with uncommitted changes before the branch command has started. Save your changes and leave the worktree clean before retrying"
 	UnfinishedCommandHandle                 = "Handle unfinished command: %s\n"
 	UnfinishedRunStateBoth                  = `Continue the old %s command and then run the current command`
 	UnfinishedRunStateContinue              = "Continue the \"%s\" command after having resolved conflicts"

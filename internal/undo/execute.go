@@ -50,6 +50,14 @@ func Execute(args ExecuteArgs) error {
 				return err
 			}
 			args.HasOpenChanges = false
+		} else {
+			hasChanges, err := args.Git.HasUncommittedChangesIgnoringSubmoduleWorktrees(args.Backend)
+			if err != nil {
+				return err
+			}
+			if hasChanges || args.HasOpenChanges {
+				return errors.New(messages.UndoWalkAmendRequiresCleanWorktree)
+			}
 		}
 	}
 	program := CreateUndoForFinishedProgram(CreateUndoProgramArgs{
